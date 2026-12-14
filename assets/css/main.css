@@ -858,7 +858,7 @@ body {
 }
 .about--banner {
   position: relative;
-  height: 475px;
+  margin-bottom: 40px;
 }
 .about--banner::before {
   content: "";
@@ -907,10 +907,14 @@ body {
   height: 10px;
   background-color: #0f33ff;
 }
+.about--banner h2::before,
+.about--banner h2::after {
+  display: none;
+}
 .about--lead {
   position: relative;
   max-width: 440px;
-  margin: 25px 0 20px 0;
+  margin: 20px 0 15px 0;
   font-size: 15px;
   color: #b3b3b3;
   z-index: 1;
@@ -1486,6 +1490,7 @@ body {
 }
 .intro--options {
   display: flex;
+  gap: 30px;
   justify-content: space-between;
   margin: 0;
   padding: 0;
