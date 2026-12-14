@@ -472,6 +472,7 @@
   background: none;
 }
 .contact--lockup .modal--options a {
+  width: auto;
   padding: 8px 16px;
   font-size: 13px;
   border: 1px solid #333;
