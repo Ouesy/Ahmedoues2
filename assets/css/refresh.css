@@ -942,3 +942,63 @@
     top: calc(var(--big) / 2 - 21px);
   }
 }
+
+/* ---------- contact: bigger slate card ---------- */
+
+.contact--lockup .modal {
+  width: 600px;
+  max-width: 100%;
+  padding: 96px 64px 56px;
+  border-radius: 22px;
+}
+.contact--lockup .modal::before {
+  height: 40px;
+  background: repeating-linear-gradient(-45deg, #f2f2f2 0 24px, #111 24px 48px);
+}
+.contact--lockup .modal::after {
+  top: 56px;
+  font-size: 13px;
+}
+.contact--lockup .modal--information p,
+.contact--lockup .modal--information a {
+  margin: 20px 0;
+  font-size: 24px;
+}
+.contact--lockup .modal--information p {
+  margin-top: 0;
+}
+.contact--lockup .modal--options {
+  gap: 16px;
+  margin-top: 34px;
+}
+.contact--lockup .modal--options a {
+  padding: 14px 30px;
+  font-size: 17px;
+}
+
+@media (max-width: 800px) {
+  .contact--lockup .modal {
+    width: 100%;
+    padding: 76px 22px 34px;
+  }
+  .contact--lockup .modal::before {
+    height: 32px;
+  }
+  .contact--lockup .modal::after {
+    top: 44px;
+    font-size: 11px;
+  }
+  .contact--lockup .modal--information p,
+  .contact--lockup .modal--information a {
+    margin: 16px 0;
+    font-size: 18px;
+  }
+  .contact--lockup .modal--options {
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .contact--lockup .modal--options a {
+    padding: 12px 22px;
+    font-size: 15px;
+  }
+}
