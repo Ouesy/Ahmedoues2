@@ -405,20 +405,92 @@
   .about--timeline { display: none; }
 }
 
-/* ---------- contact ---------- */
+/* ---------- contact: card styled like a film slate ---------- */
 
+.contact {
+  background-image: radial-gradient(circle at 30% 40%, rgba(37, 99, 255, 0.2), transparent 60%);
+}
+.contact--lockup .modal {
+  position: relative;
+  min-width: 300px;
+  padding: 62px 40px 34px;
+  background-color: #111;
+  border: 1px solid #262626;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.contact--lockup .modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: repeating-linear-gradient(-45deg, #f2f2f2 0 16px, #111 16px 32px);
+}
+.contact--lockup .modal::after {
+  content: "SCENE 04  ·  CONTACT";
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #6b6b6b;
+}
 .contact--lockup .modal--information a {
   transition: color 0.2s;
 }
 .contact--lockup .modal--information a:hover {
   color: var(--sky);
 }
+.contact--lockup .modal--options {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.contact--lockup .modal--options > li,
+.contact--lockup .modal--options li:nth-child(1),
+.contact--lockup .modal--options li:nth-child(2),
+.contact--lockup .modal--options li:nth-child(3) {
+  width: auto;
+  margin: 0;
+  background: none;
+}
+.contact--lockup .modal--options a {
+  padding: 8px 16px;
+  font-size: 13px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  background: #1a1a1a;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.contact--lockup .modal--options a:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
 
 /* ---------- hire form ---------- */
 
+.work-request--options label {
+  border: 1px solid #444;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.work-request--options label:hover {
+  border-color: var(--sky);
+}
+.work-request--information input[type=text]:focus,
+.work-request--information input[type=email]:focus {
+  background-color: transparent;
+  border-bottom-color: var(--sky);
+}
 .work-request input[type="submit"] {
   border-radius: 999px;
   cursor: pointer;
+  box-shadow: 0 10px 30px rgba(37, 99, 255, 0.35);
 }
 
 /* ---------- phone dots ---------- */
@@ -549,8 +621,19 @@
   .work--lockup .slider {
     width: 100%;
   }
+  .contact--lockup .modal {
+    min-width: 0;
+    width: 100%;
+    padding: 58px 20px 28px;
+  }
   .contact--lockup .modal--information a {
     word-break: break-word;
+  }
+  .contact--lockup .modal--options {
+    flex-wrap: wrap;
+  }
+  .work-request--options label {
+    line-height: 44px;
   }
 }
 
