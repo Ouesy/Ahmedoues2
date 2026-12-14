@@ -342,11 +342,16 @@
 /* editing-timeline graphic beside the About heading (desktop) */
 .about--timeline {
   position: absolute;
-  /* centre on the heading: 35px top margin + half of 4 lines at 68px */
-  top: 171px;
-  transform: translateY(-50%);
-  right: 0;
-  width: min(500px, calc(100% - 420px));
+  /* same top and height as the 4-line heading (35px margin, 4 x 68px) */
+  top: 35px;
+  height: 272px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* start after the heading, run to the right edge of the page frame */
+  left: 420px;
+  --frame: min(1440px, 90vw);
+  right: calc((var(--frame) - min(900px, 0.75 * var(--frame))) / -2 + 8px);
   padding: 18px 18px 20px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid #222;
@@ -367,8 +372,9 @@
 }
 .tl-track {
   position: relative;
-  height: 34px;
-  margin-top: 8px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 10px;
 }
 .tl-track b {
   position: absolute;
