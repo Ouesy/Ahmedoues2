@@ -342,7 +342,9 @@
 /* editing-timeline graphic beside the About heading (desktop) */
 .about--timeline {
   position: absolute;
-  top: 30px;
+  /* centre on the heading: 35px top margin + half of 4 lines at 68px */
+  top: 171px;
+  transform: translateY(-50%);
   right: 0;
   width: 400px;
   padding: 14px 14px 16px;
