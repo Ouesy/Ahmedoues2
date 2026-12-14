@@ -317,8 +317,38 @@ $( document ).ready(function() {
     hide(".pop-up_container3");
   });
 
+  // GitHub Pages can't run PHP, so the request opens the visitor's email app
+  function hireForm() {
+
+    $('.work-request').on('submit', function(e){
+
+      e.preventDefault();
+
+      var $form = $(this),
+          to = $form.data('mailto'),
+          name = $.trim($form.find('#name').val()),
+          email = $.trim($form.find('#email').val()),
+          services = $form.find('input[name="inp[]"]:checked').map(function(){
+            return this.value;
+          }).get();
+
+      var subject = 'Hiring request' + (name ? ' from ' + name : ''),
+          body = 'Hi Ahmed,\n\n' +
+                 'I would like to work with you on: ' + (services.length ? services.join(', ') : '(tell me about the project)') + '.\n\n' +
+                 'Name: ' + name + '\n' +
+                 (email ? 'Email: ' + email + '\n' : '');
+
+      window.location.href = 'mailto:' + to +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+    });
+
+  }
+
   outerNav();
   workSlider();
   transitionLabels();
+  hireForm();
 
 });
