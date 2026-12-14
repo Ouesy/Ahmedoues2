@@ -179,6 +179,9 @@ $( document ).ready(function() {
 
     $('.slider--prev, .slider--next').click(function() {
 
+      // ignore extra presses while the last change is still fading
+      if ($('.slider').is(':animated')) { return; }
+
       var $this = $(this),
           curLeft = $('.slider').find('.slider--item-left'),
           curLeftPos = $('.slider').children().index(curLeft),
@@ -251,6 +254,93 @@ $( document ).ready(function() {
 
     });
 
+    sliderGestures();
+
+  }
+
+  // hold-and-slide (mouse or finger) and tap a side project to bring it to the centre
+  function sliderGestures() {
+
+    var slider = document.querySelector('.work--lockup .slider');
+    if (!slider) { return; }
+
+    var startX = 0, startY = 0, dx = 0, pointerId = null,
+        dragging = false, suppressClick = false;
+
+    function popupOpen() {
+      return $('[class^="pop-up_container"]').filter(function(){
+        return $(this).css('display') !== 'none';
+      }).length > 0;
+    }
+
+    function go(dir) {
+      $(dir === 'next' ? '.slider--next' : '.slider--prev').trigger('click');
+    }
+
+    function release() {
+      slider.classList.remove('is-dragging');
+      slider.style.transform = '';
+      pointerId = null;
+      dragging = false;
+    }
+
+    slider.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    slider.addEventListener('pointerdown', function(e) {
+      if (e.button !== 0 || popupOpen()) { return; }
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      dx = 0;
+      dragging = false;
+    });
+
+    slider.addEventListener('pointermove', function(e) {
+      if (e.pointerId !== pointerId) { return; }
+      dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (!dragging) {
+        // only take over sideways moves; up/down still changes section
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) { return; }
+        dragging = true;
+        slider.classList.add('is-dragging');
+        try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      slider.style.transform = 'translateX(' + (dx * 0.45) + 'px)';
+    });
+
+    function end(e) {
+      if (e.pointerId !== pointerId) { return; }
+      var wasDragging = dragging;
+      release();
+      if (!wasDragging) { return; }
+      suppressClick = true;
+      setTimeout(function(){ suppressClick = false; }, 0);
+      if (dx <= -50) { go('next'); }
+      else if (dx >= 50) { go('prev'); }
+    }
+
+    slider.addEventListener('pointerup', end);
+    slider.addEventListener('pointercancel', end);
+
+    // a drag shouldn't also open the video or switch items
+    slider.addEventListener('click', function(e) {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
+
+    $(slider).on('click', '.slider--item-left > button', function(e) {
+      e.preventDefault();
+      go('prev');
+    });
+    $(slider).on('click', '.slider--item-right > button', function(e) {
+      e.preventDefault();
+      go('next');
+    });
+
   }
 
   function transitionLabels() {
@@ -285,10 +375,10 @@ $( document ).ready(function() {
   }
   function hide(className){
     $(className).css("display","none");
-    $(".slider--item-right").css("display","flex");
-    $(".slider--item-left").css("display","flex");
-    $(".slider--prev").css("display","flex");
-    $(".slider--next").css("display","flex");
+    $(".slider--item-right").css("display","");
+    $(".slider--item-left").css("display","");
+    $(".slider--prev").css("display","");
+    $(".slider--next").css("display","");
     $("iframe").each(function() { 
       var src= $(this).attr('src');
       $(this).attr('src',src);  

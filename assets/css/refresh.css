@@ -773,3 +773,33 @@
     padding-right: 18px;
   }
 }
+
+/* ---------- works: hold-and-slide, tap a side project ---------- */
+.work--lockup .slider {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.work--lockup .slider.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.work--lockup .slider img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.work--lockup .slider--item-left > button,
+.work--lockup .slider--item-right > button {
+  cursor: pointer;
+}
+.work--lockup .slider--item-left .slider--item-image,
+.work--lockup .slider--item-right .slider--item-image {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+.work--lockup .slider--item-left > button:hover .slider--item-image,
+.work--lockup .slider--item-right > button:hover .slider--item-image {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px var(--blue);
+}
