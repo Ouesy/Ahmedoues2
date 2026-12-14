@@ -803,3 +803,131 @@
   transform: scale(1.06);
   box-shadow: 0 0 0 3px var(--blue);
 }
+
+/* ---------- works: smooth glide between positions (no fade) ---------- */
+.work--lockup {
+  --big: 300px;
+  --small: 150px;
+  --glide: 0.55s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.work--lockup .slider {
+  height: calc(var(--big) + 200px);
+}
+.work--lockup .slider--item,
+.work--lockup .slider--item-left,
+.work--lockup .slider--item-center,
+.work--lockup .slider--item-right {
+  position: absolute;
+  display: block;
+  top: calc((var(--big) - var(--small)) / 2);
+  right: auto;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: left var(--glide), top var(--glide), transform var(--glide), opacity 0.35s ease;
+}
+.work--lockup .slider--item-left,
+.work--lockup .slider--item-right,
+.work--lockup .slider--item-center {
+  opacity: 1;
+  pointer-events: auto;
+}
+.work--lockup .slider--item-left {
+  left: 0;
+  transform: translateX(0);
+  z-index: 2;
+}
+.work--lockup .slider--item-right {
+  left: 100%;
+  transform: translateX(-100%);
+  z-index: 2;
+}
+.work--lockup .slider--item-center {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+/* the item that wraps round: out past one edge, back in from the other */
+.work--lockup .slider .slider--item.is-out-left {
+  left: -12%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.work--lockup .slider .slider--item.is-out-right {
+  left: 112%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.work--lockup .slider .slider--item.no-anim {
+  transition: none;
+}
+.work--lockup .slider--item > button {
+  display: block;
+}
+.work--lockup .slider--item-image,
+.work--lockup .slider--item-center .slider--item-image {
+  width: var(--small);
+  height: var(--small);
+  transition: width var(--glide), height var(--glide), box-shadow 0.35s ease, transform 0.2s ease-out;
+}
+.work--lockup .slider--item-center .slider--item-image {
+  width: var(--big);
+  height: var(--big);
+}
+.work--lockup .slider--item-title {
+  transition: font-size var(--glide), margin-top var(--glide);
+}
+.work--lockup .slider--item-description {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height var(--glide), opacity 0.3s ease;
+}
+.work--lockup .slider--item-center .slider--item-description {
+  max-height: 200px;
+  opacity: 1;
+  transition: max-height var(--glide), opacity 0.4s ease 0.15s;
+}
+/* play badge appears once the circle has grown */
+.work--lockup .slider--item-image::after {
+  opacity: 0;
+}
+.work--lockup .slider--item-center .slider--item-image::after {
+  opacity: 1;
+  transition: transform 0.2s ease-out, opacity 0.3s ease 0.25s;
+}
+@media (max-width: 900px) {
+  .work--lockup { --big: 240px; --small: 120px; }
+}
+@media (max-width: 800px) {
+  /* phones show one circle; neighbours wait just off each edge */
+  .work--lockup .slider--item-left,
+  .work--lockup .slider--item-right,
+  .work--lockup .slider--item-left button,
+  .work--lockup .slider--item-right button {
+    display: block;
+  }
+  .work--lockup .slider--item-left {
+    left: -20%;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .work--lockup .slider--item-right {
+    left: 120%;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (max-width: 767px) {
+  .work--lockup { --big: 190px; --small: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work--lockup { --glide: 0.01s linear; }
+}

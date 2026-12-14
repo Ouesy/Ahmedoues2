@@ -177,81 +177,62 @@ $( document ).ready(function() {
 
   function workSlider() {
 
+    var $slider = $('.work--lockup .slider'),
+        $items = $slider.children('.slider--item'),
+        total = $items.length,
+        cur = Math.max(0, $items.index($slider.children('.slider--item-center'))),
+        roles = ['slider--item-left', 'slider--item-center', 'slider--item-right'],
+        lockedUntil = 0;
+
+    function roleFor(i) {
+      var off = ((i - cur) % total + total) % total;
+      if (off === 0) { return 'slider--item-center'; }
+      if (off === 1) { return 'slider--item-right'; }
+      if (off === total - 1) { return 'slider--item-left'; }
+      return '';
+    }
+
+    function setRole($el, role) {
+      $el.removeClass(roles.join(' '));
+      if (role) { $el.addClass(role); }
+    }
+
+    // every circle glides and resizes into its new place; the one that wraps
+    // around slides out one edge and back in from the other
+    function move(step) {
+      var now = Date.now();
+      if (now < lockedUntil || total < 2) { return; }
+      lockedUntil = now + 320;
+
+      var before = $items.map(function(){
+        return roles.filter(function(r){ return $(this).hasClass(r); }, this)[0] || '';
+      }).get();
+
+      cur = ((cur + step) % total + total) % total;
+
+      $items.each(function(i) {
+        var $el = $(this),
+            role = roleFor(i),
+            wraps = (step > 0 && before[i] === 'slider--item-left' && role === 'slider--item-right') ||
+                    (step < 0 && before[i] === 'slider--item-right' && role === 'slider--item-left');
+
+        if (!wraps) { setRole($el, role); return; }
+
+        var outCls = step > 0 ? 'is-out-left' : 'is-out-right',
+            inCls = step > 0 ? 'is-out-right' : 'is-out-left';
+
+        $el.addClass(outCls);
+        setTimeout(function() {
+          $el.addClass('no-anim').removeClass(outCls).addClass(inCls);
+          setRole($el, role);
+          void $el[0].offsetWidth;
+          $el.removeClass('no-anim ' + inCls);
+        }, 260);
+      });
+    }
+
     $('.slider--prev, .slider--next').click(function() {
-
-      // ignore extra presses while the last change is still fading
-      if ($('.slider').is(':animated')) { return; }
-
-      var $this = $(this),
-          curLeft = $('.slider').find('.slider--item-left'),
-          curLeftPos = $('.slider').children().index(curLeft),
-          curCenter = $('.slider').find('.slider--item-center'),
-          curCenterPos = $('.slider').children().index(curCenter),
-          curRight = $('.slider').find('.slider--item-right'),
-          curRightPos = $('.slider').children().index(curRight),
-          totalWorks = $('.slider').children().length,
-          $left = $('.slider--item-left'),
-          $center = $('.slider--item-center'),
-          $right = $('.slider--item-right'),
-          $item = $('.slider--item');
-
-      $('.slider').animate({ opacity : 0 }, 400);
-
-      setTimeout(function(){
-
-      if ($this.hasClass('slider--next')) {
-        if (curLeftPos < totalWorks - 1 && curCenterPos < totalWorks - 1 && curRightPos < totalWorks - 1) {
-          $left.removeClass('slider--item-left').next().addClass('slider--item-left');
-          $center.removeClass('slider--item-center').next().addClass('slider--item-center');
-          $right.removeClass('slider--item-right').next().addClass('slider--item-right');
-        }
-        else {
-          if (curLeftPos === totalWorks - 1) {
-            $item.removeClass('slider--item-left').first().addClass('slider--item-left');
-            $center.removeClass('slider--item-center').next().addClass('slider--item-center');
-            $right.removeClass('slider--item-right').next().addClass('slider--item-right');
-          }
-          else if (curCenterPos === totalWorks - 1) {
-            $left.removeClass('slider--item-left').next().addClass('slider--item-left');
-            $item.removeClass('slider--item-center').first().addClass('slider--item-center');
-            $right.removeClass('slider--item-right').next().addClass('slider--item-right');
-          }
-          else {
-            $left.removeClass('slider--item-left').next().addClass('slider--item-left');
-            $center.removeClass('slider--item-center').next().addClass('slider--item-center');
-            $item.removeClass('slider--item-right').first().addClass('slider--item-right');
-          }
-        }
-      }
-      else {
-        if (curLeftPos !== 0 && curCenterPos !== 0 && curRightPos !== 0) {
-          $left.removeClass('slider--item-left').prev().addClass('slider--item-left');
-          $center.removeClass('slider--item-center').prev().addClass('slider--item-center');
-          $right.removeClass('slider--item-right').prev().addClass('slider--item-right');
-        }
-        else {
-          if (curLeftPos === 0) {
-            $item.removeClass('slider--item-left').last().addClass('slider--item-left');
-            $center.removeClass('slider--item-center').prev().addClass('slider--item-center');
-            $right.removeClass('slider--item-right').prev().addClass('slider--item-right');
-          }
-          else if (curCenterPos === 0) {
-            $left.removeClass('slider--item-left').prev().addClass('slider--item-left');
-            $item.removeClass('slider--item-center').last().addClass('slider--item-center');
-            $right.removeClass('slider--item-right').prev().addClass('slider--item-right');
-          }
-          else {
-            $left.removeClass('slider--item-left').prev().addClass('slider--item-left');
-            $center.removeClass('slider--item-center').prev().addClass('slider--item-center');
-            $item.removeClass('slider--item-right').last().addClass('slider--item-right');
-          }
-        }
-      }
-
-    }, 400);
-
-    $('.slider').animate({ opacity : 1 }, 400);
-
+      move($(this).hasClass('slider--next') ? 1 : -1);
     });
 
     sliderGestures();
