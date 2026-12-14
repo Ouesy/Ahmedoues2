@@ -742,3 +742,25 @@
     transform: none;
   }
 }
+
+/* Phone: centre the service pills as one even row-wrap */
+@media (max-width: 767px) {
+  .work-request--options,
+  .work-request--options .options-a,
+  .work-request--options .options-b {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .work-request--options .options-a { display: contents; }
+  .work-request--options label {
+    width: auto;
+    min-width: 140px;
+    margin: 0;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
