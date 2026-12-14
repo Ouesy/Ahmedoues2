@@ -249,13 +249,13 @@ th {
 }
 
 ::selection {
-  background: #FFF498;
-  color: black;
+  background: #2563ff;
+  color: #fff;
 }
 
 ::-moz-selection {
-  background: #FFF498;
-  color: black;
+  background: #2563ff;
+  color: #fff;
 }
 
 img::selection {
@@ -267,7 +267,7 @@ img::-moz-selection {
 }
 
 body {
-  -webkit-tap-highlight-color: #FFF498;
+  -webkit-tap-highlight-color: rgba(37, 99, 255, 0.35);
 }
 
 body {
@@ -467,7 +467,7 @@ body {
   color: #fff;
   font-weight: 700;
   text-transform: uppercase;
-  background-color: #0f33ff;
+  background-color: #2563ff;
   border: none;
   opacity: 0;
   visibility: hidden;
@@ -541,7 +541,7 @@ body {
   content: "05";
 }
 .side-nav li.is-active {
-  color: #0f33ff;
+  color: #2563ff;
   transition: color 0.4s ease-in-out;
 }
 .side-nav li.is-active span {
@@ -866,7 +866,7 @@ body {
   top: 20px;
   left: 200px;
   transform: rotate(-25deg);
-  border: 5px solid #0f33ff;
+  border: 5px solid #2563ff;
   border-right-color: transparent;
   border-bottom-color: transparent;
 }
@@ -878,7 +878,7 @@ body {
   transform: rotate(45deg);
   width: 10px;
   height: 10px;
-  background-color: #0f33ff;
+  background-color: #2563ff;
 }
 .about--banner h2 {
   position: relative;
@@ -895,7 +895,7 @@ body {
   left: 268px;
   width: 30px;
   height: 30px;
-  background-color: #0f33ff;
+  background-color: #2563ff;
   border-radius: 50%;
 }
 .about--banner h2::after {
@@ -905,7 +905,7 @@ body {
   left: 255px;
   width: 10px;
   height: 10px;
-  background-color: #0f33ff;
+  background-color: #2563ff;
 }
 .about--banner h2::before,
 .about--banner h2::after {
@@ -954,7 +954,7 @@ body {
 .about--options > div {
   flex: 1;
   padding-left: 15px;
-  border-left: 3px solid #0f33ff;
+  border-left: 3px solid #2563ff;
 }
 .about--options h3 {
   margin: 0 0 6px 0;
@@ -1143,7 +1143,7 @@ body {
   font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
-  background-color: #0f33ff;
+  background-color: #2563ff;
   border: none;
   border-radius: 0;
 }
@@ -1191,8 +1191,8 @@ body {
   display: none;
 }
 .work-request--options input[type=checkbox]:checked + label {
-  background-color: #0f33ff;
-  border-color: #0f33ff;
+  background-color: #2563ff;
+  border-color: #2563ff;
 }
 .work-request--options input[type=checkbox]:checked + label svg {
   width: 15px;
@@ -1296,7 +1296,7 @@ body {
   position: relative;
   transform: translateZ(0) translateX(0) rotateY(0deg);
   min-height: 100%;
-  outline: 30px solid #0f33ff;
+  outline: 30px solid #2563ff;
   transition: transform 0.4s;
 }
 
@@ -1314,7 +1314,7 @@ body {
 }
 .effect-rotate-left--animate .container {
   transform: translateZ(-1800px) translateX(-50%) rotateY(45deg);
-  outline: 30px solid #0f33ff;
+  outline: 30px solid #2563ff;
 }
 
 .outer-nav {
@@ -1369,7 +1369,7 @@ body {
   width: 110%;
   height: 15px;
   opacity: 0;
-  background-color: #0f33ff;
+  background-color: #2563ff;
 }
 .outer-nav > li.is-active::before {
   opacity: 1;
@@ -1432,7 +1432,7 @@ body {
   left: 0;
   width: 30px;
   height: 4px;
-  background-color: #0f33ff;
+  background-color: #2563ff;
 }
 .intro--banner h1 {
   position: relative;
@@ -1445,7 +1445,7 @@ body {
 .intro--banner h3 {
   position: relative;
   color: #fff;
-  background-color: #0f33ff;
+  background-color: #2563ff;
   width: 280px;
   text-transform: uppercase;
   padding: 5px 17px 5px 12px;
@@ -1465,7 +1465,7 @@ body {
   left: 23px;
   right: 0;
   height: 100%;
-  background-color: #0f33ff;
+  background-color: #2563ff;
   z-index: -1;
   transition: left 0.2s ease-in-out;
 }

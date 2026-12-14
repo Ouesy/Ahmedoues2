@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Ahmed Oues</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="description" content="HTML5 website template">
-  <meta name="keywords" content="global, template, html, sass, jquery">
-  <meta name="author" content="Bucky Maler">
+  <title>Ahmed Oues | Senior Video Editor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ahmed Oues, senior video editor in Tunis: editing, color grading and sound for TV commercials, branded content and music videos.">
+  <meta name="author" content="Ahmed Oues">
+  <meta name="theme-color" content="#0c0c0c">
+  <meta property="og:title" content="Ahmed Oues | Senior Video Editor">
+  <meta property="og:description" content="Editing, color grading and sound for TV commercials, branded content and music videos.">
+  <meta property="og:url" content="https://ahmedoues.com/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/refresh.css">
 </head>
 <body>
 
 <!-- notification for small viewports and landscape oriented smartphones -->
 <div class="device-notification">
   <a class="device-notification--logo" href="#0">
-    <img src="assets/img/logo.png" alt="Ahmed Oues">
+    <img src="assets/img/logo.svg" alt="" width="34" height="34">
     <p>Ahmed Oues</p>
   </a>
   <p class="device-notification--message">Ahmed Oues has so much to offer that we must request you orient your device to portrait or find a larger screen. You won't be disappointed.</p>
@@ -27,7 +32,7 @@
       <div class="l-wrapper">
         <header class="header">
           <a class="header--logo" href="#0">
-            <img src="assets/img/logo.png" alt="Ahmed Oues">
+            <img src="assets/img/logo.svg" alt="" width="34" height="34">
             <p>Ahmed Oues</p>
           </a>
           <button class="header--cta cta">Hire Me</button>
@@ -44,11 +49,19 @@
             <li><span>Hire me</span></li>
           </ul>
         </nav>
+        <ul class="mobile-dots" aria-label="Sections">
+          <li class="is-active"><button type="button" aria-label="Home"></button></li>
+          <li><button type="button" aria-label="Works"></button></li>
+          <li><button type="button" aria-label="About"></button></li>
+          <li><button type="button" aria-label="Contact"></button></li>
+          <li><button type="button" aria-label="Hire me"></button></li>
+        </ul>
         <ul class="l-main-content main-content">
           <li class="l-section section section--is-active">
             <div class="intro">
               <div class="intro--banner">
-                <h1>Ahmed<br>Oues</h1>
+                <p class="intro--hud" aria-hidden="true"><span class="rec-dot"></span>REC <span class="tc">00:00:00:00</span><span class="hud-sep">4K</span><span class="hud-sep">25 FPS</span></p>
+                <h1>Ahmed<br><span class="grad">Oues</span></h1>
                 <h3>Videographer & Video Editor</h3>
                 <button class="cta">Hire Me
                   <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 150 118" style="enable-background:new 0 0 150 118;" xml:space="preserve">
@@ -58,8 +71,10 @@
                   </svg>
                   <span class="btn-background"></span>
                 </button>
-                <img src="assets/img/hero-bg-removebg-preview.png" alt="Welcome">
+                <span class="intro--frame" aria-hidden="true"></span>
+                <img src="assets/img/hero-bg-removebg-preview.png" alt="Portrait of Ahmed Oues">
               </div>
+              <p class="swipe-hint" aria-hidden="true">Swipe up</p>
               <div class="intro--options">
                 <a href="#0">
                   <h3>Life</h3>
@@ -78,7 +93,7 @@
           </li>
           <li class="l-section section">
             <div class="work">
-              <h2>Selected work</h2>
+              <h2>Selected <span class="grad">work</span></h2>
               <div class="work--lockup">
                 <ul class="slider">
                   <li class="slider--item slider--item-left">
@@ -152,7 +167,7 @@
           <li class="l-section section">
             <div class="about">
               <div class="about--banner">
-                <h2>From raw<br>footage to<br>final<br>delivery</h2>
+                <h2>From raw<br>footage to<br>final<br><span class="grad">delivery</span></h2>
                 <p class="about--lead">I edit, grade and mix commercials, branded content and music videos, and bring AI-assisted visuals into the workflow when a project calls for it.</p>
                 <a href="resume.html">Resume
                   <span>
@@ -280,5 +295,6 @@
 <script type="text/javascript" src="assets/js/vendor/hammer-2.0.8.js"></script>
 <script>window.jQuery || document.write('<script src="assets/js/vendor/jquery-2.2.4.min.js"><\/script>')</script>
 <script src="assets/js/functions.js"></script>
+<script src="assets/js/refresh.js"></script>
 </body>
 </html>
