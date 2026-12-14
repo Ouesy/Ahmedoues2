@@ -307,6 +307,18 @@
   background: #000;
 }
 
+/* hide the phone dots while a video is open */
+.l-wrapper:has(.pop-up_container1[style*="flex"]) .mobile-dots,
+.l-wrapper:has(.pop-up_container2[style*="flex"]) .mobile-dots,
+.l-wrapper:has(.pop-up_container3[style*="flex"]) .mobile-dots {
+  display: none;
+}
+.work--lockup .pop-up_back1,
+.work--lockup .pop-up_back2,
+.work--lockup .pop-up_back3 {
+  align-self: flex-start;
+}
+
 /* ---------- about ---------- */
 
 .about--banner h2 {
@@ -506,7 +518,7 @@
   .mobile-dots {
     position: absolute;
     top: 50%;
-    right: -3%;
+    right: -5vw;
     z-index: 11;
     display: flex;
     flex-direction: column;
@@ -620,6 +632,20 @@
   }
   .work--lockup .slider {
     width: 100%;
+  }
+  .work--lockup .slider--next,
+  .work--lockup .slider--prev {
+    width: 42px;
+    height: 42px;
+  }
+  .work--lockup .slider--next {
+    right: 14px;
+  }
+  .work--lockup .slider--item-center .slider--item-image::after {
+    width: 40px;
+    height: 40px;
+    bottom: 12px;
+    background-size: 18px, auto;
   }
   .contact--lockup .modal {
     min-width: 0;
