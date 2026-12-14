@@ -931,3 +931,14 @@
 @media (prefers-reduced-motion: reduce) {
   .work--lockup { --glide: 0.01s linear; }
 }
+/* arrows sit level with the middle of the circles */
+.work--lockup .slider--next,
+.work--lockup .slider--prev {
+  top: calc(var(--big) / 2 - 25px);
+}
+@media (max-width: 767px) {
+  .work--lockup .slider--next,
+  .work--lockup .slider--prev {
+    top: calc(var(--big) / 2 - 21px);
+  }
+}
