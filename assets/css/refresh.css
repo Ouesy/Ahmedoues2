@@ -342,9 +342,9 @@
 /* editing-timeline graphic beside the About heading (desktop) */
 .about--timeline {
   position: absolute;
-  /* same top and height as the 4-line heading (35px margin, 4 x 68px) */
-  top: 35px;
-  height: 272px;
+  /* spans the 4-line heading's letters (35px margin, 4 x 68px), nudged to the glyphs */
+  top: 42px;
+  height: 268px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
